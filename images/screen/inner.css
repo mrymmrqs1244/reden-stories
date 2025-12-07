@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap');
+.quote-block .quote-image {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 16px;
+    gap: 12px;
+    width: 872px;
+    height: 180px;
+    background: url(../quotebg.jpg);
+    border-radius: 12px;
+    flex: none;
+    align-self: stretch;
+    flex-grow: 0;
+    color: #242424;
+}
+
+.quote-secondary-text {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    text-align: center;
+    color: #242424;
+    flex: none;
+    flex-grow: 0;
+}
+
+.bottom-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 872px;
+    height: 12px;
+    align-self: stretch;
+    font-family: 'Noto Naskh Arabic';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 12px;
+    margin-top:12px
+}
+
+.quote-hash {
+    align-items: center;
+    color: rgba(36, 36, 36, 0.5);
+    justify-content:space-between;
+    align-self:stretch;
+}
+
+.quote-hash span{
+    text-align: right;
+}
+
+.quote-links {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: end;
+    justify-content: left;
+    padding: 0px;
+    gap: 16px;
+    align-self: stretch;
+}
+
+.quote-links a {
+    text-decoration-line: underline;
+    color: #0088FF;
+}
+
+hr {
+    border-radius: 1px;
+    color: #E6E7EA;
+}

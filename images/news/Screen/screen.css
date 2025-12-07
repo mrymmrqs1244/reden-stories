@@ -1,0 +1,561 @@
+﻿@-webkit-keyframes ticker {
+  0% {
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+  }
+  100% {
+    -webkit-transform: translate3d(-100%, 0, 0);
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+@keyframes ticker {
+  0% {
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+  }
+  100% {
+    -webkit-transform: translate3d(-100%, 0, 0);
+    transform: translate3d(100%, 0, 0); /* from right to left 100% AR || for english set to make it negative( -100%  )*/
+  }
+}
+.ticker-wrap {
+  position: relative;
+  /*bottom: 0;*/
+  width: 100%;
+  overflow: hidden;
+  height: 39px;
+  
+  padding-right: 100%; /* from right to left AR || for english set to padding-left */
+  
+  float:right;
+}
+.ticker-border
+{
+    
+}
+.tiker-title
+{
+  float:right;
+  font-size:18px;
+  font-weight: 600;
+  line-height:39px;
+  white-space:nowrap;
+  margin:0;
+  background-color:#d71a21;
+  color:#fff;
+  text-align: center;
+}
+.ticker {
+  display: inline-block;
+  height: 39px;
+  line-height: 39px;
+  white-space: nowrap;
+  padding-right: 100%;
+  -webkit-animation-iteration-count: infinite;
+  animation-iteration-count: infinite;
+  -webkit-animation-timing-function: linear;
+  animation-timing-function: linear;
+  -webkit-animation-name: ticker;
+  animation-name: ticker;
+  -webkit-animation-duration: 120s;
+  animation-duration: 120s;
+}
+.ticker-item {
+  display: inline-block;
+  padding: 0 2rem;
+  font-size: 18px;
+  color: #333333;
+}
+
+
+/************************************************************/
+.course-main-cat, .course-main-cat a
+{
+    font-size:12px;
+    color:#333333;
+    margin-bottom:10px;
+    text-align:left;
+}
+.course-title
+{
+    font-size:16px;
+    font-weight:bold;
+    margin-bottom:10px;
+    line-height:24px;
+}
+.card-item
+{
+    overflow:hidden;
+    border-top:0;
+    border-right:0;
+    border-left:0;
+    border-radius:0 !important;
+    margin-bottom: 0px;
+    transition:0.35s ease-in-out;
+}
+
+.img-container
+{
+    position:relative;
+    
+}
+.img-container span
+{
+    opacity:0;
+    background-color:black;
+    color:White;
+    
+    width:100%;
+    height:100%;
+    font-size:12px;
+    font-weight:bold;
+    vertical-align:middle;
+    text-align:center;
+    padding-top:24%;
+    position:absolute;
+    top:0;
+    left:0;
+    
+    transition:0.35s ease-in-out;
+}
+.news-item .img-container span
+{
+    padding-top:21%;
+}
+
+.news-item .img-container .img-responsive
+{
+    width:100%;
+}
+
+a:hover .img-container span
+{
+    opacity:0.6;
+}
+.card-meta-data span
+{
+    display:block;
+    line-height:inherit;
+}
+.news-item .img-news , .news-item .img-container span
+{
+    /*max-width:200px;
+    max-height:120px;*/
+}
+.tag-block
+{
+    overflow:hidden;
+}
+.tag-block.is-article {
+    display: none;
+}
+.align-rev
+{
+    text-align:right;
+}
+
+/*************** side block **************************/
+.side-panel .panel-heading
+{
+    background-color:White;
+}
+.side-item
+{
+    border-top:0;
+    border-right:0;
+    border-left:0;
+    padding:10px;
+    margin-bottom:0;
+    overflow:hidden;
+}
+.side-card-meta-data 
+{ 
+    padding-right:0px;
+    padding-left:0px; 
+}
+.side-card-meta-data h5
+{ 
+    font-size:15px;
+    line-height:1.3;
+    margin-top: 0;
+    padding-top: 0;
+    margin-bottom: 3px;
+}
+.list-group-item.side-item:hover .side-card-meta-data h5 {
+    color: #d71a21;
+}
+.side-item .img-container span
+{
+    padding-top:18%;
+    font-size:11px;
+}
+
+.side-item .Date
+{
+    display:block;
+    font-size:80%;
+    text-decoration:none;
+}
+.panel.Description
+{
+    margin-top:15px;
+    margin-bottom:15px;
+    overflow:hidden;
+    font-size:15px;
+    
+    border:1px solid #eeeeee;
+    box-shadow: 0px 0px 7px #d8d8d8;
+    
+}
+.panel.side-panel
+{
+    border:1px solid #eeeeee;
+    box-shadow: 0px 0px 7px #d8d8d8;
+    overflow:hidden;
+}
+
+
+/***************** Standard news block ***************/
+.img-thumbnail, .img-rounded {
+    border: none !important;
+    border-radius: 0;
+    padding: 0;
+}
+.news-block
+{
+    margin-bottom:20px;
+    padding-right:10px;
+    padding-left:10px;
+}
+.news-block .news-link
+{
+    
+    color:#4d4e50;
+    display:block;
+    overflow:hidden;
+    padding:5px;
+    box-shadow: 0px 0px 4px #d8d8d8;
+    background-color: #fff;
+}
+.news-block .news-link:hover
+{
+    /*color:#35393a;
+    background-color:#f0f3f5;*/
+    
+}
+.news-block .news-title
+{
+    padding-right:5px;
+    padding-left:5px;
+}
+.news-block .news-title .Title
+{
+    display:block;
+    line-height:20px;
+    height:60px;
+    overflow:hidden;
+    font-size: 15px;
+    margin-top:3px;
+    margin-bottom:3px;
+    transition: 0.2s ease-in-out;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 500;
+}
+.news-link:hover .Title, .news-link:active .Title
+{
+    color: #d71a21;
+}
+.news-block .news-img
+{
+    padding:0;
+}
+.news-block .news-img img
+{
+    padding:5px;
+}
+.news-block .Date
+{
+    display:block;
+    font-size:80%;
+    text-decoration:none;
+}
+/*********************** News Page ********************/
+#NewsPage
+{
+    box-shadow: 0px 0px 12px #d8d8d8;
+    overflow:hidden;
+    padding:0 15px 15px 15px;
+    background-color:White;
+}
+#NewsPage img
+{
+    max-width:100% !important;
+}
+#NewsPage iframe {
+    text-align: center;
+    display: block;
+    margin-right: auto;
+    margin-left: auto;
+    
+}
+
+
+#NewsPage p, #NewsPage p font {
+    font-size: 18px !important;
+    line-height: 26px !important;
+}
+
+.news-header
+{
+    margin-right:15px;
+    margin-left:15px;
+    
+}
+.NewsMeta {
+    margin-bottom: 5px;
+}
+.NewsMeta .Author 
+{
+    display:inline-block;
+    margin-bottom:3px;
+    font-size:17px;
+    font-weight: 600;
+    color: #282828;
+    cursor: default;
+    font-family:"Cairo" !important;
+}
+
+.NewsMeta .Date 
+{
+    display:inline-block;
+    margin-bottom:3px;
+    font-size:14px;
+}
+.NewsMeta .Dash 
+{
+    display:inline-block;
+}
+.NewsMeta .CommentsLink
+{
+    display:inline-block;
+    margin-bottom:3px;
+}
+.NewsMeta .btn-md.btn-link {
+    color: #fff;
+    text-decoration: none;
+    background-color: #d71a21;
+    padding: 0 15px;
+    border-radius: 4px;
+    font-family:"Cairo" !important;
+    font-size: 15px;
+    font-weight: 600;
+}
+.NewsMeta .btn-md.btn-link:hover {
+    background-color: #bb151b;
+    text-decoration: none;
+    color: #fff;
+}
+.img_main
+{
+    text-align:center;
+}
+h2.newhead
+{
+    color:#d71a21;
+    font-size: 20px;
+    margin-bottom: 10px;
+    line-height: 30px;
+    font-family:"Cairo" !important;
+    font-weight: 600;
+}
+.article-author-section {
+    overflow: hidden;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.is-article .image-column {
+    max-width: 100px;
+}
+.is-article .img-container {
+    /*max-width: 95px;*/
+    border: 1px solid #cccccc !important;
+}
+@media (min-width: 992px) {
+    .is-article .news-block .news-img {
+        max-width: 120px;
+    }
+}
+
+/************* Member news list/form *****************/
+.form-filter
+{
+    margin-top:10px;
+    margin-bottom:10px;
+    padding-top:10px;
+    padding-bottom:10px;
+    overflow:hidden;
+    font-size:12px;
+    
+    border:1px solid #eeeeee;
+    box-shadow: 0px 0px 5px #d8d8d8;
+}
+.table-member-news table td, .table-member-news table th
+{
+    font-size:13px;
+}
+.form-update-ico
+{
+    color:#2375b4;
+    font-size:18px;
+}
+/************ form ********************/
+.form-container
+{
+    margin:20px auto 50px auto;
+    max-width:600px;
+    background: white 0 0 no-repeat;
+    box-shadow: 0px 0px 12px #4b4b4b;
+    border: 1px solid transparent;
+    box-sizing: border-box;
+}
+.form-padding
+{
+    padding: 20px;
+}
+.Thumb-Input-BootStrap
+{
+    
+}
+/********************* widget *************************/
+.WidgetBlock
+{
+    overflow:hidden;
+    background-color:white;
+    border-top:11px solid #f9f9f9;
+    border-bottom:11px solid #f9f9f9;
+}
+.WidgetCat
+{
+    background:url(../WidgetCat.jpg) repeat-x 0 0;
+    height:35px;
+    line-height:35px;
+    padding-right:20px;
+    margin-bottom:5px;
+    
+    font-size:18px;
+    font-family:arial;
+    font-weight:bolder;
+}
+.WidgetCat a,.WidgetCat a:hover
+{
+    color:white;
+    font-size:18px;
+    font-family:arial;
+    font-weight:bolder;
+    text-decoration:none;
+}
+.WidgetBlock a.News
+{
+    display:block;
+    margin:0 10px 4px 10px;
+    line-height:24px;
+    font-size:16px;
+    font-family:arial;
+    font-weight:bolder;
+    color:#e47404;
+}
+.WidgetBlock a.News:hover
+{
+    color:#f28213;
+    text-decoration:none;
+}
+/********************* Share buttons *******************/ 
+.Share-row {
+    overflow:hidden
+}
+.Share-row a {
+    float:left;
+    font-size:105%;
+    margin-right:2px;
+    margin-left:2px;
+    vertical-align:middle;
+    padding-right:3px;
+    padding-left:3px;
+    
+}
+.Share-row a i {
+    margin-right:5px;
+    margin-left:2px;
+    font-size:104% !important;
+    float:left;
+    vertical-align:middle;
+}
+/*****************************************************/
+.image-column { padding-right:0px; padding-left:10px; }
+
+@media (min-width: 768px) and (max-width: 991px) 
+{
+   .image-column { 
+        padding-right:3px;
+        padding-left:3px;
+    }
+   #NewsPage iframe {
+        width: 100%;
+    }
+
+    .side-item .Date
+    {
+        font-size:66%;
+    }
+    .latest-news-container .side-item, .mostview-news-container .side-item {
+        padding: 5px;
+    }
+    .latest-news-container .side-card-meta-data h5, .mostview-news-container .side-card-meta-data h5 {
+        font-size: 14px;
+        line-height: 1.3;
+        margin-top: 0;
+        padding-top: 0;
+        margin-bottom: 3px;
+        font-weight: 400;
+    }
+}
+
+@media (min-width: 480px) and (max-width: 767px) 
+{
+    .image-column { padding-right:0px; padding-left:5px; }
+    
+}
+@media (max-width: 479px) 
+{
+    .card-item {padding-right:10px; padding-left:10px; }
+    .image-column { padding-right:0px; padding-left:5px; }
+    .card-meta-data { padding-right:0px; padding-left:10px; }
+    .img-container span { padding-top:17%;font-size:10px;}
+    .news-item .brief {display:none;}
+    .form-padding { padding: 10px; }
+
+    #NewsPage iframe {
+        /*position: absolute;*/
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        min-height: 350px;
+    }
+
+    .news-block .Date {
+        font-size:78%;
+    }
+    .news-block .news-title .Title {
+        font-size: 14px;
+    }
+    .news-block .news-title {
+        padding-right:3px;
+        padding-left:3px;
+    }
+}

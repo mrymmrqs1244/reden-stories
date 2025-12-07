@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المكتبات - جريدة الرائي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --background: hsl(0, 0%, 100%);
+      --foreground: hsl(220, 15%, 15%);
+      --card: hsl(30, 15%, 99%);
+      --primary: hsl(358, 85%, 52%);
+      --primary-foreground: hsl(0, 0%, 100%);
+      --secondary: hsl(30, 15%, 96%);
+      --muted: hsl(30, 10%, 92%);
+      --muted-foreground: hsl(217, 7%, 46%);
+      --border: hsl(0, 3%, 85%);
+      --divider: hsl(30, 15%, 90%);
+      --tag-bg: hsl(30, 10%, 94%);
+      --tag-foreground: hsl(217, 7%, 46%);
+    }
+
+    body {
+      font-family: 'Rubik', sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .header {
+      width: 100%;
+      height: 150px;
+      background: linear-gradient(to left, rgba(237, 27, 36, 0.2), rgba(237, 27, 36, 0.05));
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--foreground);
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Main Layout */
+    .page-layout {
+      display: flex;
+      gap: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      flex-shrink: 0;
+      padding-top: 1rem;
+    }
+
+    .sidebar-section {
+      margin-bottom: 2rem;
+    }
+
+    .sidebar-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-align: right;
+    }
+
+    /* Search Box */
+    .search-box {
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      padding-left: 2.5rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      font-family: inherit;
+      font-size: 0.875rem;
+      background-color: var(--card);
+      color: var(--foreground);
+      transition: border-color 0.2s;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted-foreground);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted-foreground);
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Filter Header */
+    .filter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-header .sidebar-title {
+      margin-bottom: 0;
+    }
+
+    .clear-filters {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 0.875rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .clear-filters:hover {
+      text-decoration: underline;
+    }
+
+    /* Filter Group */
+    .filter-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .filter-group-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .filter-count {
+      color: var(--muted-foreground);
+      font-size: 0.875rem;
+    }
+
+    /* Filter Options */
+    .filter-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .filter-option {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .filter-option.hidden {
+      display: none;
+    }
+
+    .filter-option input[type="checkbox"] {
+      display: none;
+    }
+
+    .checkmark {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .filter-option input[type="checkbox"]:checked + .checkmark {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .filter-option input[type="checkbox"]:checked + .checkmark::after {
+      content: '✓';
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .filter-option:hover .checkmark {
+      border-color: var(--primary);
+    }
+
+    /* Show All Button */
+    .show-all-btn {
+      width: 100%;
+      padding: 0.75rem;
+      margin-top: 1rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .show-all-btn:hover {
+      background-color: var(--muted);
+    }
+
+    /* Main Column */
+    .main-column {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Navigation */
+    .nav-container {
+      background-color: var(--background);
+      border-bottom: 1px solid var(--divider);
+      margin-bottom: 1.5rem;
+    }
+
+    .nav-content {
+      display: flex;
+      justify-content: flex-start;
+      max-width: 900px;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--foreground);
+      padding: 12px 4px;
+      position: relative;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      color: var(--primary);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: var(--primary);
+    }
+
+    /* Sort Bar */
+    .sort-bar {
+      display: flex;
+      justify-content: flex-start;
+      margin-bottom: 1.5rem;
+    }
+
+    .sort-dropdown {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    .sort-label {
+      color: var(--muted-foreground);
+    }
+
+    .sort-value {
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    /* Content Area */
+    .content-area {
+      max-width: 900px;
+    }
+
+    /* Article Card */
+    .article-card {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--divider);
+      transition: background-color 0.2s;
+      flex-direction: row-reverse;
+    }
+
+    .article-card:first-child {
+      padding-top: 0;
+    }
+
+    .article-card:last-child {
+      border-bottom: none;
+    }
+
+    .article-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .article-meta {
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+    }
+
+    .article-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: color 0.2s;
+      margin: 0;
+    }
+
+    .article-title:hover {
+      color: var(--primary);
+    }
+
+    .article-excerpt {
+      color: var(--muted-foreground);
+      line-height: 1.7;
+      font-size: 0.9rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: 0;
+    }
+
+    .article-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-top: 0.25rem;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.875rem;
+      background-color: var(--tag-bg);
+      color: var(--tag-foreground);
+      border-radius: 0.375rem;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .tag:hover {
+      background-color: var(--muted);
+    }
+
+    .article-image {
+      flex-shrink: 0;
+      width: 10rem;
+      height: 7rem;
+      border-radius: 0.5rem;
+      overflow: hidden;
+    }
+
+    .article-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .article-card:hover .article-image img {
+      transform: scale(1.05);
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 2rem 0;
+    }
+
+    .pagination a,
+    .pagination button {
+      font-size: 0.9rem;
+      color: var(--foreground);
+      text-decoration: none;
+      padding: 0.4rem 0.7rem;
+      border-radius: 6px;
+      transition: all 0.2s;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .pagination .page:hover {
+      background-color: var(--muted);
+    }
+
+    .pagination .active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .pagination .prev,
+    .pagination .next {
+      font-size: 1.1rem;
+      color: var(--muted-foreground);
+    }
+
+    .pagination .prev:hover,
+    .pagination .next:hover {
+      color: var(--primary);
+    }
+
+    .pagination .dots {
+      color: var(--muted-foreground);
+    }
+
+    /* SVG Icons */
+    .icon {
+      width: 16px;
+      height: 16px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .page-layout {
+        flex-direction: column-reverse;
+      }
+
+      .sidebar {
+        width: 100%;
+        order: 1;
+      }
+
+      .main-column {
+        order: 2;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-menu {
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .nav-link {
+        font-size: 0.85rem;
+        padding: 8px 2px;
+      }
+
+      .article-card {
+        flex-direction: column-reverse;
+        gap: 1rem;
+      }
+
+      .article-image {
+        width: 100%;
+        height: 12rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <div class="header">
+    <h1>المكتبات</h1>
+  </div>
+
+  <!-- Main Layout -->
+  <div class="page-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <!-- Search -->
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">أبحث</h3>
+        <div class="search-box">
+          <input type="text" class="search-input" placeholder="بحث عن موضوع، جملة،....">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="sidebar-section">
+        <div class="filter-header">
+          <h3 class="sidebar-title">تصفية النتائج</h3>
+          <button class="clear-filters" onclick="clearAllFilters()">مسح التصفيات</button>
+        </div>
+
+        <!-- Topics Filter Group -->
+        <div class="filter-group" id="topics-group">
+          <div class="filter-group-header">
+            <span class="filter-group-title">مواضيع مقترحة</span>
+            <span class="filter-count">(132)</span>
+          </div>
+          <div class="filter-options" id="topics-options">
+            <label class="filter-option">
+              <input type="checkbox" checked>
+              <span class="checkmark"></span>
+              <span>الرحمة</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox">
+              <span class="checkmark"></span>
+              <span>التوبة</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox">
+              <span class="checkmark"></span>
+              <span>السيدة العذراء</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox">
+              <span class="checkmark"></span>
+              <span>مصداقية الكتاب المقدس</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox">
+              <span class="checkmark"></span>
+              <span>الخدمة</span>
+            </label>
+            <!-- Hidden items (after first 5) -->
+            <label class="filter-option hidden">
+              <input type="checkbox">
+              <span class="checkmark"></span>
+              <span>عدل الله</span>
+            </label>
+            <label class="filter-option hidden">
+              <input type="checkbox">
+              <span class="checkmark"></span>
+              <span>الرجاء</span>
+            </label>
+            <label class="filter-option hidden">
+              <input type="checkbox">
+              <span class="checkmark"></span>
+              <span>دفاعيات</span>
+            </label>
+            <label class="filter-option hidden">
+              <input type="checkbox">
+              <span class="checkmark"></span>
+              <span>الطهارة</span>
+            </label>
+            <label class="filter-option hidden">
+              <input type="checkbox">
+              <span class="checkmark"></span>
+              <span>الصلاة</span>
+            </label>
+          </div>
+          <button class="show-all-btn" onclick="toggleFilterGroup('topics-options', this)">عرض الكل</button>
+        </div>
+
+        <!-- Authors Filter Group -->
+        <div class="filter-group" id="authors-group">
+          <div class="filter-group-header">
+            <span class="filter-group-title">كُتّاب الرائي</span>
+            <span class="filter-count">(34)</span>
+          </div>
+          <div class="filter-options" id="authors-options">
+            <label class="filter-option">
+              <input type="checkbox">
+              <span class="checkmark"></span>
+              <span>مارينا هاني</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox">
+              <span class="checkmark"></span>
+              <span>عادل اسكندر</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox">
+              <span class="checkmark"></span>
+              <span>مينا موريس</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox">
+              <span class="checkmark"></span>
+              <span>كريستين لطفي</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox">
+              <span class="checkmark"></span>
+              <span>مايكل ثروت</span>
+            </label>
+            <!-- Hidden items (after first 5) -->
+            <label class="filter-option hidden">
+              <input type="checkbox">
+              <span class="checkmark"></span>
+              <span>ليديا عادل</span>
+            </label>
+            <label class="filter-option hidden">
+              <input type="checkbox">
+              <span class="checkmark"></span>
+              <span>جورج سمير</span>
+            </label>
+            <label class="filter-option hidden">
+              <input type="checkbox">
+              <span type="checkbox">
+              <span class="checkmark"></span>
+              <span>بيتر ماهر</span>
+            </label>
+          </div>
+          <button class="show-all-btn" onclick="toggleFilterGroup('authors-options', this)">عرض الكل</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-column">
+      <!-- Navigation -->
+      <nav class="nav-container">
+        <div class="nav-content">
+          <ul class="nav-menu">
+            <li><button class="nav-link" onclick="setActiveNav(this)">القصص الصوتية</button></li>
+            <li><button class="nav-link active" onclick="setActiveNav(this)">القصص المقروءة</button></li>
+            <li><button class="nav-link" onclick="setActiveNav(this)">الآيات</button></li>
+            <li><button class="nav-link" onclick="setActiveNav(this)">أقوال الآباء</button></li>
+            <li><button class="nav-link" onclick="setActiveNav(this)">الفيديو</button></li>
+            <li><button class="nav-link" onclick="setActiveNav(this)">الانفوجرافيك</button></li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Content Area -->
+      <div class="content-area">
+        <!-- Sort Bar -->
+        <div class="sort-bar">
+          <div class="sort-dropdown">
+            <span class="sort-label">التصنيف على حسب:</span>
+            <span class="sort-value">الأحدث</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Articles -->
+        <div class="articles-list">
+          <article class="article-card">
+            <div class="article-content">
+              <div class="article-meta">مينا موريس - 27 اغسطس 2024</div>
+              <h2 class="article-title">لا ينطق لساني إلا بالشكر</h2>
+              <p class="article-excerpt">
+                في كل ظروف الألم نشير بأصابع الإتهام إلى الله .. نلوم ونشكي على تخليه وتركه. وبكل أنين نسأل 'أين صلاح الله إذا حل الألم؟' أين محبه الله وقلبي ينزف؟ أين صلاحه وقت معارك أفكاري؟
+              </p>
+              <div class="article-tags">
+                <span class="tag">#الفداء</span>
+                <span class="tag">#الصليب</span>
+              </div>
+            </div>
+            <div class="article-image">
+              <img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?w=400&h=300&fit=crop" alt="مقال">
+            </div>
+          </article>
+
+          <article class="article-card">
+            <div class="article-content">
+              <div class="article-meta">مينا موريس - 25 اغسطس 2024</div>
+              <h2 class="article-title">سلام القلب في زمن الاضطراب</h2>
+              <p class="article-excerpt">
+                كيف نجد السلام الداخلي وسط عواصف الحياة؟ في رحلة البحث عن الطمأنينة، نكتشف أن السلام الحقيقي ليس غياب المشاكل بل حضور الله في قلوبنا رغم كل الظروف.
+              </p>
+              <div class="article-tags">
+                <span class="tag">#السلام</span>
+                <span class="tag">#الإيمان</span>
+              </div>
+            </div>
+            <div class="article-image">
+              <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=400&h=300&fit=crop" alt="مقال">
+            </div>
+          </article>
+
+          <article class="article-card">
+            <div class="article-content">
+              <div class="article-meta">مينا موريس - 23 اغسطس 2024</div>
+              <h2 class="article-title">رحلة الغفران: من القلب إلى القلب</h2>
+              <p class="article-excerpt">
+                الغفران ليس ضعفاً بل قوة. هو قرار نتخذه لتحرير أنفسنا من سجن الماضي. في هذه المقالة نستكشف معاً كيف نصل إلى الغفران الحقيقي الذي يشفي الجراح.
+              </p>
+              <div class="article-tags">
+                <span class="tag">#الغفران</span>
+                <span class="tag">#الشفاء</span>
+              </div>
+            </div>
+            <div class="article-image">
+              <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&h=300&fit=crop" alt="مقال">
+            </div>
+          </article>
+
+          <article class="article-card">
+            <div class="article-content">
+              <div class="article-meta">مينا موريس - 20 اغسطس 2024</div>
+              <h2 class="article-title">قوة الصلاة في تغيير المستحيل</h2>
+              <p class="article-excerpt">
+                عندما نركع نرتفع. الصلاة ليست مجرد كلمات نرددها بل هي حوار عميق مع الخالق. تعالوا نكتشف معاً كيف تغير الصلاة واقعنا وتفتح أبواباً كانت موصدة.
+              </p>
+              <div class="article-tags">
+                <span class="tag">#الصلاة</span>
+                <span class="tag">#الإيمان</span>
+              </div>
+            </div>
+            <div class="article-image">
+              <img src="https://images.unsplash.com/photo-1476820865390-c52aeebb9891?w=400&h=300&fit=crop" alt="مقال">
+            </div>
+          </article>
+
+          <article class="article-card">
+            <div class="article-content">
+              <div class="article-meta">مينا موريس - 18 اغسطس 2024</div>
+              <h2 class="article-title">الأمل في أحلك الليالي</h2>
+              <p class="article-excerpt">
+                حتى في أعمق الظلمات، هناك دائماً شعاع نور ينتظرنا. الأمل هو القوة التي تدفعنا للاستمرار عندما تبدو الحياة مستحيلة.
+              </p>
+              <div class="article-tags">
+                <span class="tag">#الأمل</span>
+                <span class="tag">#القوة</span>
+              </div>
+            </div>
+            <div class="article-image">
+              <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=400&h=300&fit=crop" alt="مقال">
+            </div>
+          </article>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <button class="next">&lt;</button>
+          <button class="page">20</button>
+          <span class="dots">...</span>
+          <button class="page">5</button>
+          <button class="page">4</button>
+          <button class="page">3</button>
+          <button class="page">2</button>
+          <button class="page active">1</button>
+          <button class="prev">&gt;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Toggle filter group - show/hide items after first 5
+    function toggleFilterGroup(groupId, button) {
+      const group = document.getElementById(groupId);
+      const hiddenItems = group.querySelectorAll('.filter-option.hidden');
+      const isExpanded = button.dataset.expanded === 'true';
+
+      if (isExpanded) {
+        // Hide items
+        hiddenItems.forEach(item => {
+          item.style.display = 'none';
+        });
+        button.textContent = 'عرض الكل';
+        button.dataset.expanded = 'false';
+      } else {
+        // Show items
+        hiddenItems.forEach(item => {
+          item.style.display = 'flex';
+        });
+        button.textContent = 'عرض أقل';
+        button.dataset.expanded = 'true';
+      }
+    }
+
+    // Initialize - hide items after first 5
+    document.addEventListener('DOMContentLoaded', function() {
+      const filterGroups = document.querySelectorAll('.filter-options');
+      filterGroups.forEach(group => {
+        const items = group.querySelectorAll('.filter-option');
+        items.forEach((item, index) => {
+          if (index >= 5) {
+            item.classList.add('hidden');
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Clear all filters
+    function clearAllFilters() {
+      const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+      checkboxes.forEach(cb => cb.checked = false);
+    }
+
+    // Set active navigation
+    function setActiveNav(element) {
+      const navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(link => link.classList.remove('active'));
+      element.classList.add('active');
+    }
+
+    // Pagination click
+    document.querySelectorAll('.pagination .page').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.pagination .page').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

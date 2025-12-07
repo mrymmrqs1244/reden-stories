@@ -1,0 +1,78 @@
+﻿document.addEventListener("DOMContentLoaded", function () {
+    const libCategories = document.getElementById('libcategories');
+
+    if (!libCategories) {
+        console.error("Element #libcategories not found!");
+        return;
+    }
+
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+    let isDragging = false;
+
+    libCategories.addEventListener('mousedown', (e) => {
+        isDown = true;
+        isDragging = false; // Reset dragging flag
+        libCategories.classList.add('active');
+        startX = e.pageX - libCategories.offsetLeft;
+        scrollLeft = libCategories.scrollLeft;
+    });
+
+    libCategories.addEventListener('mouseleave', () => {
+        isDown = false;
+        if (isDragging) snapToCategory();
+    });
+
+    libCategories.addEventListener('mouseup', () => {
+        isDown = false;
+        if (isDragging) snapToCategory();
+    });
+
+    libCategories.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        isDragging = true; // User is actively dragging
+
+        const x = e.pageX - libCategories.offsetLeft;
+        const walk = (x - startX) * 2; // Adjust speed for smoother drag
+        libCategories.scrollLeft = scrollLeft - walk;
+    });
+
+    /* Touch support */
+    libCategories.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].pageX - libCategories.offsetLeft;
+        scrollLeft = libCategories.scrollLeft;
+        isDragging = false;
+    }, { passive: true });
+
+    libCategories.addEventListener('touchmove', (e) => {
+        isDragging = true;
+        const x = e.touches[0].pageX - libCategories.offsetLeft;
+        const walk = (x - startX) * 2; // Adjust speed
+        libCategories.scrollLeft = scrollLeft - walk;
+    }, { passive: false });
+
+    libCategories.addEventListener('touchend', () => {
+        if (isDragging) snapToCategory();
+    });
+
+    function snapToCategory() {
+        const categories = document.querySelectorAll(".category");
+        let closest = 0;
+        let minDistance = Math.abs(libCategories.scrollLeft - categories[0].offsetLeft);
+
+        categories.forEach((category, index) => {
+            const distance = Math.abs(libCategories.scrollLeft - category.offsetLeft);
+            if (distance < minDistance) {
+                minDistance = distance;
+                closest = index;
+            }
+        });
+
+        libCategories.scrollTo({
+            left: categories[closest].offsetLeft,
+            behavior: "smooth"
+        });
+    }
+});
